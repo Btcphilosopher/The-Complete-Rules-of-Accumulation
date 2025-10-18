@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Codex of Accumulation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #0a0a0a 0%, #1a1410 100%);
+            color: #d4c5a9;
+            font-family: 'EB Garamond', serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        .page-border {
+            position: fixed;
+            border: 2px solid;
+            border-image: linear-gradient(135deg, #d4af37 0%, #8b7355 50%, #d4af37 100%) 1;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            position: relative;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 60px;
+        }
+        
+        .sigil {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            letter-spacing: 4px;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5em;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #a89968;
+            font-style: italic;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        
+        .precept {
+            font-size: 1.1em;
+            color: #c4b59d;
+            font-style: italic;
+            padding: 20px;
+            border-left: 3px solid #d4af37;
+            background: rgba(212, 175, 55, 0.05);
+            margin: 30px 0;
+        }
+        
+        .section {
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section::before {
+            content: '◆';
+            position: absolute;
+            left: -30px;
+            top: 0;
+            color: #d4af37;
+            font-size: 12px;
+        }
+        
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: #d4af37;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        h2 .roman {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6em;
+            color: #8b7355;
+            margin-right: 15px;
+        }
+        
+        .rule {
+            margin-bottom: 18px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 1.15em;
+            transition: all 0.3s ease;
+        }
+        
+        .rule:hover {
+            color: #f4e5c9;
+            transform: translateX(5px);
+        }
+        
+        .rule::before {
+            content: '§';
+            position: absolute;
+            left: 0;
+            color: #8b7355;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        
+        .ticker {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid #d4af37;
+            padding: 15px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85em;
+            color: #d4af37;
+            text-align: center;
+            letter-spacing: 2px;
+            z-index: 999;
+        }
+        
+        .ticker-content {
+            animation: scroll 30s linear infinite;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding: 40px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9em;
+            color: #8b7355;
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 60px 30px;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .page-border {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+            }
+            
+            .section::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-border"></div>
+    
+    <div class="container">
+        <header>
+            <div class="sigil">⚡ ₿ ⚡</div>
+            <h1>The Codex of<br>Accumulation</h1>
+            <div class="subtitle">A Manual for Sovereign Merchants in the Age of Bitcoin</div>
+        </header>
+        
+        <div class="precept">
+            "Value is what endures in time; all else is sentiment."<br>
+            — The Precept of the Sovereign Ledger
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">I.</span> The Foundation: Value and Vision</h2>
+            <div class="rule">Every market begins with belief. Before you sell, you must first convince yourself.</div>
+            <div class="rule">Signal is the new capital. Attention is mined, not found.</div>
+            <div class="rule">Hodl your narrative as tightly as your keys.</div>
+            <div class="rule">Scarcity without story is dust.</div>
+            <div class="rule">Liquidity loves conviction.</div>
+            <div class="rule">Trust is the rarest commodity; trade it as gold.</div>
+            <div class="rule">The freer the market, the stronger the myth.</div>
+            <div class="rule">A man who cannot market his vision is unbanked in spirit.</div>
+            <div class="rule">Skepticism is taxation; faith is leverage.</div>
+            <div class="rule">Where there is noise, there is opportunity.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">II.</span> On Marketing and Myth</h2>
+            <div class="rule">Never market to the crowd; market to the crowd's dream.</div>
+            <div class="rule">Brand is proof-of-work for the soul.</div>
+            <div class="rule">Every logo is a liturgy.</div>
+            <div class="rule">The meme is the new scripture.</div>
+            <div class="rule">A good merchant sells product; a great one sells prophecy.</div>
+            <div class="rule">Influence is compound interest on charisma.</div>
+            <div class="rule">When you become the story, your marketing is finished.</div>
+            <div class="rule">Aesthetics are ethics in markets of meaning.</div>
+            <div class="rule">He who owns the metaphor owns the market.</div>
+            <div class="rule">Marketing is modern alchemy — the art of turning scarcity into belief.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">III.</span> On Trade and Tactics</h2>
+            <div class="rule">If it's free, you're the liquidity.</div>
+            <div class="rule">Trade in public, scheme in private.</div>
+            <div class="rule">Never sell at the first pump or the first panic.</div>
+            <div class="rule">Arbitrage is the poetry of the cunning.</div>
+            <div class="rule">When the state prints, the sovereign builds.</div>
+            <div class="rule">Decentralize the blame, centralize the gain.</div>
+            <div class="rule">In the age of AI, intuition is alpha.</div>
+            <div class="rule">Anons are the new aristocracy.</div>
+            <div class="rule">Transparency is the new deceit. Show enough to look pure.</div>
+            <div class="rule">Silence is the rarest edge.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">IV.</span> On Wealth and Power</h2>
+            <div class="rule">Money is stored energy; spend it where it multiplies spirit.</div>
+            <div class="rule">Wealth that can be censored is not wealth.</div>
+            <div class="rule">Stack sats, stack skills, stack souls.</div>
+            <div class="rule">Status is soft power; sovereignty is hard money.</div>
+            <div class="rule">The truly rich man owns his attention.</div>
+            <div class="rule">Fiat wealth buys distraction; Bitcoin wealth buys time.</div>
+            <div class="rule">Power attracts, purity repels — learn when to do each.</div>
+            <div class="rule">If you can't own the rails, own the signal.</div>
+            <div class="rule">The one who masters attention masters energy.</div>
+            <div class="rule">Inflation is theft of meaning.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">V.</span> On Self and Sovereignty</h2>
+            <div class="rule">Custody of self precedes custody of keys.</div>
+            <div class="rule">You are your own central bank.</div>
+            <div class="rule">Freedom without taste is chaos.</div>
+            <div class="rule">The sovereign individual is his own institution.</div>
+            <div class="rule">To be ungovernable, first govern your time.</div>
+            <div class="rule">The algorithm is amoral; teach it your morals or be consumed by it.</div>
+            <div class="rule">Privacy is not paranoia — it's protocol.</div>
+            <div class="rule">Discipline is the first dividend.</div>
+            <div class="rule">Burnout is a fiat disease.</div>
+            <div class="rule">Sovereignty begins in the body.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">VI.</span> On Community and Network</h2>
+            <div class="rule">Every tribe begins with a transmission.</div>
+            <div class="rule">Your network is your fortress.</div>
+            <div class="rule">To attract sovereigns, speak in signals, not slogans.</div>
+            <div class="rule">Culture is the highest collateral.</div>
+            <div class="rule">Reputation compounds faster than capital.</div>
+            <div class="rule">Never trust a man who calls community a "strategy."</div>
+            <div class="rule">Coordination is leverage; friendship is liquidity.</div>
+            <div class="rule">Build temples, not platforms.</div>
+            <div class="rule">The first follower is worth a thousand likes.</div>
+            <div class="rule">Decentralization without virtue is entropy.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">VII.</span> On Innovation and the Future</h2>
+            <div class="rule">Every invention is a confession of what was missing.</div>
+            <div class="rule">The future rewards the bold, not the early.</div>
+            <div class="rule">The network remembers everything but forgives nothing.</div>
+            <div class="rule">Build what you wish existed before you were born.</div>
+            <div class="rule">Code is a covenant.</div>
+            <div class="rule">When in doubt, build — the builders inherit the chain.</div>
+            <div class="rule">Every block is a brick in the cathedral of time.</div>
+            <div class="rule">Mine ideas like you mine Bitcoin — privately, steadily, forever.</div>
+            <div class="rule">The next era won't be owned — it will be self-owned.</div>
+            <div class="rule">Innovation without purpose is just faster decay.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">VIII.</span> On Philosophy and Meaning</h2>
+            <div class="rule">Value is spiritual, price is temporal.</div>
+            <div class="rule">Markets are mirrors of man's metaphysics.</div>
+            <div class="rule">To sell truth, first live it.</div>
+            <div class="rule">Speculation is faith with numbers attached.</div>
+            <div class="rule">Hedonism is taxation of the soul.</div>
+            <div class="rule">Every epoch worships what it measures.</div>
+            <div class="rule">To accumulate well is to live intentionally.</div>
+            <div class="rule">Consumption without contemplation is consumption of the self.</div>
+            <div class="rule">Bitcoin is the first metaphysical commodity.</div>
+            <div class="rule">Profit is proof-of-life.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">IX.</span> On War and Competition</h2>
+            <div class="rule">Compete like a gentleman, attack like a protocol.</div>
+            <div class="rule">All markets are shadow wars.</div>
+            <div class="rule">When your rivals copy you, raise your frequency.</div>
+            <div class="rule">The best defense is mystery.</div>
+            <div class="rule">Information is ammunition.</div>
+            <div class="rule">Don't fight the state; obsolete it.</div>
+            <div class="rule">Pride spends more than inflation.</div>
+            <div class="rule">Outlearn your enemies — it's cheaper than outspending them.</div>
+            <div class="rule">Victory belongs to those who build the next myth.</div>
+            <div class="rule">When everyone's playing the same game, invent a new one.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">X.</span> On Legacy and Eternity</h2>
+            <div class="rule">To die unremembered is the only bankruptcy.</div>
+            <div class="rule">Proof-of-work outlives the worker.</div>
+            <div class="rule">Teach your children to hodl wonder.</div>
+            <div class="rule">Your words are your inheritance.</div>
+            <div class="rule">Fame is fiat; legacy is hard truth.</div>
+            <div class="rule">The blockchain forgets nothing; act accordingly.</div>
+            <div class="rule">Every great merchant becomes a myth.</div>
+            <div class="rule">Posterity is the final ledger.</div>
+            <div class="rule">Build something the fiat world can't print.</div>
+            <div class="rule">Every satoshi is a syllable in humanity's long poem.</div>
+        </div>
+        
+        <div class="section">
+            <h2><span class="roman">XI.</span> On Time and Eternity</h2>
+            <div class="rule">Time is the true scarce resource.</div>
+            <div class="rule">Proof-of-work is proof-of-time.</div>
+            <div class="rule">High time preference is the poverty of the impatient.</div>
+            <div class="rule">To delay gratification is to compound destiny.</div>
+            <div class="rule">The slow hand builds the long civilization.</div>
+            <div class="rule">Money measures time; Bitcoin redeems it.</div>
+            <div class="rule">To waste time is to debase your own currency.</div>
+            <div class="rule">Time spent in alignment is never lost.</div>
+            <div class="rule">The best marketers don't sell products — they sell futures.</div>
+            <div class="rule">Time is not to be managed but mastered.</div>
+            <div class="rule">To act without haste is not slowness but sovereignty.</div>
+            <div class="rule">Block by block, time becomes incorruptible.</div>
+            <div class="rule">A wise merchant prices not in money, but in moments.</div>
+            <div class="rule">Every second you own is a unit of freedom.</div>
+            <div class="rule">The present is a window between two eternities — guard it well.</div>
+        </div>
+        
+        <footer>
+            ◆ IN SATS WE TRUST ◆<br>
+            BLOCK 861,247 • TIMESTAMP: ETERNAL
+        </footer>
+    </div>
+    
+    <div class="ticker">
+        <div class="ticker-content">
+            ⚡ SIGNAL > NOISE ◆ PROOF-OF-WORK > PROOF-OF-STAKE ◆ TIME > MONEY ◆ SOVEREIGNTY > STATUS ◆ TRUTH > CONSENSUS ◆ BUILDERS > TALKERS ◆ 
+            ⚡ SIGNAL > NOISE ◆ PROOF-OF-WORK > PROOF-OF-STAKE ◆ TIME > MONEY ◆ SOVEREIGNTY > STATUS ◆ TRUTH > CONSENSUS ◆ BUILDERS > TALKERS ◆
+        </div>
+    </div>
+</body>
+</html>
